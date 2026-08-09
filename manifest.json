@@ -1,0 +1,35 @@
+﻿{
+  "id": "./",
+  "name": "Bombonas de Butano",
+  "short_name": "Bombonas",
+  "description": "App de reparto de bombonas de gas: pedidos, clientes, inventario y rutas.",
+  "lang": "es",
+  "start_url": "pedir-entrada.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f1ec",
+  "theme_color": "#ff7a00",
+  "categories": ["utilities", "productivity"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Pedir bombona",
+      "short_name": "Pedir",
+      "description": "Vista sencilla para pedir bombonas",
+      "url": "pedir-entrada.html"
+    },
+    {
+      "name": "Panel de la administradora",
+      "short_name": "Panel",
+      "description": "Panel de control completo",
+      "url": "index.html"
+    }
+  ],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

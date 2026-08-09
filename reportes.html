@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Reportes - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title no-print">
+      <h1>Reportes y exportación</h1>
+      <p>Resumen de ingresos, ventas y exportación de datos.</p>
+    </div>
+
+    <section class="stats-grid" id="stats-reportes"></section>
+
+    <section class="card">
+      <h2>Resumen general</h2>
+      <div class="tabla-wrapper">
+        <table class="tabla">
+          <tbody id="resumen-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Exportar datos</h2>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="exportar-pedidos">Exportar pedidos (CSV)</button>
+        <button type="button" class="btn btn-primary" id="exportar-clientes">Exportar clientes (CSV)</button>
+        <button type="button" class="btn btn-primary" id="exportar-movimientos">Exportar movimientos (CSV)</button>
+        <button type="button" class="btn btn-secondary" id="imprimir">Imprimir reporte</button>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Estadística avanzada</h2>
+      <p class="pedido-detalle" style="margin-bottom:12px;">
+        Gráficos de barras con todo lo cuantificable de las ventas: ingresos por mes, pedidos por día,
+        tamaños, estados, clientes, repartidores y días de la semana.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-stats-avanzadas">Abrir estadística avanzada</button>
+      </div>
+    </section>
+
+    <section class="card" id="vista-estadistica" style="display:none;">
+      <div class="card-header">
+        <h2>Estadística avanzada</h2>
+        <button type="button" class="btn btn-secondary btn-small" id="btn-cerrar-estadistica">Cerrar</button>
+      </div>
+      <div class="stats-grid" id="estadistica-resumen"></div>
+      <div class="charts-grid" id="estadistica-graficos"></div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Factura para Hacienda</h2>
+      <p class="pedido-detalle" style="margin-bottom:12px;">
+        Genera la factura del último trimestre cerrado con los pedidos entregados en ese periodo.
+        Se abre en una ventana donde puedes imprimirla o guardarla como PDF.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="exportar-trimestre">Exportar factura del último trimestre</button>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Copia de seguridad</h2>
+      <p class="pedido-detalle" style="margin-bottom:12px;">
+        Descarga un respaldo completo de los datos (pedidos, clientes, inventario, repartidores y movimientos)
+        y restáuralo cuando lo necesites.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="exportar-respaldo">Descargar respaldo (JSON)</button>
+        <button type="button" class="btn btn-secondary" id="btn-importar-respaldo">Restaurar respaldo</button>
+        <input type="file" id="archivo-respaldo" accept="application/json,text/plain,.json" style="display:none;" />
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>

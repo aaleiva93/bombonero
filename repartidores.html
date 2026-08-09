@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Repartidores - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Repartidores</h1>
+      <p>Entra con tu nombre para ver los pedidos asignados.</p>
+    </div>
+
+    <section class="card" id="vista-seleccion">
+      <div class="card-header">
+        <h2>Elegir repartidor</h2>
+      </div>
+      <div id="lista-repartidores" class="lista"></div>
+    </section>
+
+    <section class="card" id="vista-repartidor" style="display:none;">
+      <div class="card-header">
+        <h2 id="titulo-repartidor"></h2>
+        <div class="card-header-acciones">
+          <button type="button" class="btn btn-primary btn-small" id="btn-ruta">Ver ruta óptima</button>
+          <button type="button" class="btn btn-secondary btn-small" id="btn-cambiar">Cambiar repartidor</button>
+        </div>
+      </div>
+      <div id="lista-pedidos" class="lista"></div>
+    </section>
+
+    <section class="card" id="vista-ruta" style="display:none;">
+      <div class="card-header">
+        <h2>Ruta óptima del día</h2>
+        <div class="card-header-acciones">
+          <button type="button" class="btn btn-primary btn-small" id="btn-gmaps">Abrir en Google Maps</button>
+          <button type="button" class="btn btn-secondary btn-small" id="btn-cerrar-ruta">Volver a pedidos</button>
+        </div>
+      </div>
+      <p class="ruta-total" id="ruta-total"></p>
+      <div class="ruta-layout">
+        <ol class="lista ruta-pasos" id="lista-ruta"></ol>
+        <div class="ruta-mapa" id="mapa-ruta"></div>
+      </div>
+      <div id="ruta-sin-ubicacion" class="ruta-aviso" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="js/repartidores.js"></script>
+</body>
+</html>

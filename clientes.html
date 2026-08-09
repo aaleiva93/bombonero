@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Clientes - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Clientes</h1>
+      <p>Gestiona tus clientes y consulta su historial de pedidos.</p>
+    </div>
+
+    <section class="card">
+      <h2>Nuevo cliente</h2>
+      <form id="cliente-form">
+        <div class="grid">
+          <div class="field">
+            <label for="c-nombre">Nombre</label>
+            <input type="text" id="c-nombre" required autocomplete="off" placeholder="Ej. María Pérez" />
+          </div>
+          <div class="field">
+            <label for="c-telefono">Teléfono</label>
+            <input type="tel" id="c-telefono" autocomplete="off" placeholder="Ej. 0412-0000000" />
+          </div>
+          <div class="field">
+            <label for="c-cedula">Cédula / RIF</label>
+            <input type="text" id="c-cedula" autocomplete="off" placeholder="Opcional" />
+          </div>
+          <div class="field field-full">
+            <label for="c-direccion">Dirección</label>
+            <input type="text" id="c-direccion" autocomplete="off" placeholder="Ej. Calle 5, Casa 12" />
+          </div>
+          <div class="field field-full">
+            <label for="c-notas">Notas</label>
+            <input type="text" id="c-notas" autocomplete="off" placeholder="Opcional" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Guardar cliente</button>
+          <button type="button" id="c-btn-limpiar" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Lista de clientes</h2>
+        <input type="search" id="buscar" class="buscar-input" placeholder="Buscar cliente..." />
+      </div>
+      <div id="lista-clientes" class="lista"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Mapa de clientes</h2>
+        <button type="button" class="btn btn-secondary btn-small" id="mapa-centrar">Centrar mapa</button>
+      </div>
+      <div id="mapa-clientes"></div>
+      <p class="pedido-detalle" id="mapa-estado" style="margin-top:10px;">Preparando el mapa…</p>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="js/clientes.js"></script>
+</body>
+</html>

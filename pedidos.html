@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Pedidos - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Pedidos</h1>
+      <p>Registra nuevos pedidos y gestiona los existentes.</p>
+    </div>
+
+    <section class="card">
+      <h2>Nuevo pedido</h2>
+      <form id="pedido-form">
+        <div class="grid">
+          <div class="field">
+            <label for="nombre">Nombre del cliente</label>
+            <input type="text" id="nombre" list="clientes-list" required autocomplete="off" placeholder="Ej. María Pérez" />
+            <datalist id="clientes-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" autocomplete="off" placeholder="Ej. 0412-0000000" />
+          </div>
+          <div class="field field-full">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" required autocomplete="off" placeholder="Ej. Calle 5, Casa 12" />
+          </div>
+          <div class="field">
+            <label for="cantidad">Cantidad de bombonas</label>
+            <input type="number" id="cantidad" min="1" max="100" value="1" required />
+          </div>
+          <div class="field">
+            <label for="tamano">Tamaño</label>
+            <select id="tamano">
+              <option value="pequena">Pequeña (5 kg)</option>
+              <option value="mediana" selected>Mediana (10 kg)</option>
+              <option value="grande">Grande (27 kg)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="precio">Precio por bombona (Bs)</label>
+            <input type="number" id="precio" min="0" step="0.01" placeholder="Ej. 18" />
+          </div>
+          <div class="field">
+            <label for="fecha-entrega">Fecha de entrega</label>
+            <input type="date" id="fecha-entrega" />
+          </div>
+          <div class="field field-full">
+            <label for="notas">Notas</label>
+            <input type="text" id="notas" autocomplete="off" placeholder="Opcional" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Registrar pedido</button>
+          <button type="button" id="btn-limpiar" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Pedidos registrados</h2>
+        <input type="search" id="buscar" class="buscar-input" placeholder="Buscar por nombre, teléfono o dirección..." />
+      </div>
+      <div class="filtros">
+        <button class="chip active" data-estado="todos">Todos</button>
+        <button class="chip" data-estado="pendiente">Pendientes</button>
+        <button class="chip" data-estado="en_reparto">En reparto</button>
+        <button class="chip" data-estado="entregado">Entregados</button>
+        <button class="chip" data-estado="cancelado">Cancelados</button>
+      </div>
+      <div id="lista-pedidos" class="lista"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

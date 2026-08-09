@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Rutas - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Rutas y reparto</h1>
+      <p>Asigna pedidos a repartidores y organiza el reparto del día.</p>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Repartidores</h2>
+        <button type="button" class="btn btn-primary btn-small" id="btn-nuevo-repartidor">Añadir repartidor</button>
+      </div>
+      <div id="lista-repartidores" class="lista"></div>
+
+      <form id="repartidor-form" class="grid" style="display:none; margin-top:16px;">
+        <div class="field">
+          <label for="r-nombre">Nombre</label>
+          <input type="text" id="r-nombre" required placeholder="Ej. José Ramírez" />
+        </div>
+        <div class="field">
+          <label for="r-telefono">Teléfono</label>
+          <input type="tel" id="r-telefono" placeholder="Opcional" />
+        </div>
+        <div class="field">
+          <label for="r-vehiculo">Vehículo</label>
+          <input type="text" id="r-vehiculo" placeholder="Ej. Camión / Moto" />
+        </div>
+        <div class="actions" style="align-self:end;">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn btn-secondary" id="r-btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Planificación del día</h2>
+        <input type="date" id="fecha-ruta" class="buscar-input" />
+      </div>
+
+      <div id="resumen-rutas"></div>
+      <div id="asignacion"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/rutas.js"></script>
+</body>
+</html>

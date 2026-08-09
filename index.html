@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Inicio - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Panel de control</h1>
+      <p>Resumen de la actividad de reparto.</p>
+    </div>
+
+    <section class="stats-grid" id="stats"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Pedidos de los últimos 7 días</h2>
+      </div>
+      <div class="chart" id="grafico"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Pedidos del día (pendientes y en reparto)</h2>
+        <a class="btn btn-primary btn-small" href="pedidos.html">Nuevo pedido</a>
+      </div>
+      <div id="pedidos-hoy"></div>
+    </section>
+
+    <section class="card" id="inventario-card">
+      <div class="card-header">
+        <h2>Estado del inventario</h2>
+        <a class="btn btn-secondary btn-small" href="inventario.html">Gestionar</a>
+      </div>
+      <div id="inventario-resumen"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

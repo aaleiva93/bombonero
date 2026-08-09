@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Pedir bombona - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Pedir bombona</h1>
+      <p>Elige quién eres y qué necesitas. Es muy fácil.</p>
+    </div>
+
+    <section class="card pedir-paso" id="paso-1">
+      <h2 class="pedir-titulo">1. ¿Quién eres?</h2>
+      <input class="pedir-buscar" id="buscar-cliente" type="search" placeholder="Escribe tu nombre" autocomplete="off" />
+      <div class="pedir-grid" id="lista-clientes"></div>
+    </section>
+
+    <section class="card pedir-paso" id="paso-2" style="display:none;">
+      <h2 class="pedir-titulo">2. ¿Qué bombona quieres?</h2>
+      <p class="pedir-quien" id="quien-paso2"></p>
+      <div class="pedir-grid pedir-tamanos">
+        <button type="button" class="pedir-opcion pedir-tamano" data-tamano="pequena">
+          <svg class="pedir-bicon bicon-pequena" viewBox="0 0 52 100" aria-hidden="true">
+            <rect x="18" y="8" width="16" height="10" rx="4"/>
+            <rect x="20" y="16" width="12" height="14" rx="2"/>
+            <rect x="6" y="32" width="40" height="60" rx="14"/>
+            <rect x="6" y="60" width="40" height="12" opacity="0.3"/>
+          </svg>
+          <span class="pedir-nombre">Pequeña</span>
+          <span class="pedir-peso">5 kg</span>
+          <span class="pedir-stock" id="stock-pequena"></span>
+        </button>
+        <button type="button" class="pedir-opcion pedir-tamano" data-tamano="mediana">
+          <svg class="pedir-bicon bicon-mediana" viewBox="0 0 64 100" aria-hidden="true">
+            <rect x="24" y="6" width="18" height="11" rx="4"/>
+            <rect x="26" y="15" width="12" height="15" rx="2"/>
+            <rect x="8" y="28" width="48" height="64" rx="16"/>
+            <rect x="8" y="60" width="48" height="12" opacity="0.3"/>
+          </svg>
+          <span class="pedir-nombre">Mediana</span>
+          <span class="pedir-peso">10 kg</span>
+          <span class="pedir-stock" id="stock-mediana"></span>
+        </button>
+        <button type="button" class="pedir-opcion pedir-tamano" data-tamano="grande">
+          <svg class="pedir-bicon bicon-grande" viewBox="0 0 76 100" aria-hidden="true">
+            <rect x="28" y="2" width="20" height="12" rx="5"/>
+            <rect x="30" y="12" width="14" height="15" rx="2"/>
+            <rect x="8" y="26" width="60" height="66" rx="19"/>
+            <rect x="8" y="58" width="60" height="13" opacity="0.3"/>
+          </svg>
+          <span class="pedir-nombre">Grande</span>
+          <span class="pedir-peso">27 kg</span>
+          <span class="pedir-stock" id="stock-grande"></span>
+        </button>
+      </div>
+      <h2 class="pedir-titulo">¿Para cuándo?</h2>
+      <div class="pedir-grid pedir-dias">
+        <button type="button" class="pedir-opcion pedir-dia" data-dia="hoy">Hoy</button>
+        <button type="button" class="pedir-opcion pedir-dia" data-dia="manana">Mañana</button>
+      </div>
+      <div class="pedir-actions">
+        <button type="button" class="btn btn-secondary btn-grande" id="btn-atras-p2">← Volver</button>
+        <button type="button" class="btn btn-primary btn-grande" id="btn-continuar" disabled>Continuar →</button>
+      </div>
+    </section>
+
+    <section class="card pedir-paso" id="paso-3" style="display:none;">
+      <h2 class="pedir-titulo">3. ¿Cuántas de cada una?</h2>
+      <div class="pedir-cantidades" id="paso3-tamanos"></div>
+      <div class="pedir-resumen" id="resumen-pedido"></div>
+      <div class="pedir-aviso-stock" id="aviso-stock" style="display:none;"></div>
+      <div class="pedir-actions">
+        <button type="button" class="btn btn-secondary btn-grande" id="btn-atras-p3">← Volver</button>
+        <button type="button" class="btn btn-success btn-grande" id="btn-confirmar">Confirmar pedido</button>
+      </div>
+    </section>
+
+    <section class="card pedir-paso" id="paso-4" style="display:none;">
+      <div class="pedir-ok">✓</div>
+      <h2 class="pedir-titulo pedir-titulo-centro">¡Pedido hecho!</h2>
+      <p class="pedir-resumen-ok" id="resumen-ok"></p>
+      <p class="pedir-nota">La administradora lo verá y lo pondrá en la ruta del reparto.</p>
+      <div class="pedir-actions">
+        <button type="button" class="btn btn-primary btn-grande" id="btn-otro">Hacer otro pedido</button>
+        <a class="btn btn-secondary btn-grande" href="index.html">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/pedir.js"></script>
+</body>
+</html>

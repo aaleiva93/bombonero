@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Historial - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Historial</h1>
+      <p>Todos los pedidos registrados con filtros por fecha y estado.</p>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Filtros</h2>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="h-buscar">Buscar</label>
+          <input type="search" id="h-buscar" placeholder="Nombre, dirección, teléfono..." />
+        </div>
+        <div class="field">
+          <label for="h-estado">Estado</label>
+          <select id="h-estado">
+            <option value="todos">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en_reparto">En reparto</option>
+            <option value="entregado">Entregado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="h-desde">Desde</label>
+          <input type="date" id="h-desde" />
+        </div>
+        <div class="field">
+          <label for="h-hasta">Hasta</label>
+          <input type="date" id="h-hasta" />
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="h-limpiar">Limpiar filtros</button>
+        <button type="button" class="btn btn-primary" id="h-exportar">Exportar filtrados (CSV)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Registros (<span id="h-conteo">0</span>)</h2>
+      </div>
+      <div class="tabla-wrapper">
+        <table class="tabla tabla-historial">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Dirección</th>
+              <th>Cant.</th>
+              <th>Tamaño</th>
+              <th>Total</th>
+              <th>Repartidor</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="h-tabla"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff7a00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bombonas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Inventario - Reporto de Bombonas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Inventario</h1>
+      <p>Controla el stock de bombonas por tamaño.</p>
+    </div>
+
+    <div id="aviso" class="aviso-bajo-stock" style="display:none;"></div>
+
+    <section class="card">
+      <h2>Stock por tamaño</h2>
+      <div class="inv-tarjeta" id="stock"></div>
+    </section>
+
+    <section class="card">
+      <h2>Entrada de mercancía</h2>
+      <form id="entrada-form">
+        <div class="grid">
+          <div class="field">
+            <label for="e-tamano">Tamaño</label>
+            <select id="e-tamano">
+              <option value="pequena">Pequeña (5 kg)</option>
+              <option value="mediana" selected>Mediana (10 kg)</option>
+              <option value="grande">Grande (27 kg)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="e-cantidad">Cantidad a recibir</label>
+            <input type="number" id="e-cantidad" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label for="e-nota">Nota</label>
+            <input type="text" id="e-nota" placeholder="Ej. Compra a proveedor" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-success">Recibir bombonas</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Movimientos de inventario</h2>
+      </div>
+      <div class="tabla-wrapper">
+        <table class="tabla" id="movimientos">
+          <thead>
+            <tr><th>Fecha</th><th>Movimiento</th><th>Tamaño</th><th>Cantidad</th><th>Nota</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>
