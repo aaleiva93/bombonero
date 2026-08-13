@@ -23,7 +23,7 @@ Sin servidores, sin cuentas, sin instalación de dependencias: es una web que co
 ## Como funciona
 
 - **100% en el navegador.** No hay servidor ni API: tus datos (pedidos, clientes, inventario, movimientos) viven en el `localStorage` de cada dispositivo. Lo que registras en un telefono se queda en ese telefono.
-- **PWA instalable.** Con `manifest.json` + Service Worker (`sw.js`, cache `bombonas-v18`) la app se puede instalar en Windows, Android e iOS, se abre en ventana propia sin pestanas y **sigue funcionando sin conexion** (sirve los recursos desde cache).
+- **PWA instalable.** Con `manifest.json` + Service Worker (`sw.js`, cache `bombonas-v19`) la app se puede instalar en Windows, Android e iOS, se abre en ventana propia sin pestanas y **sigue funcionando sin conexion** (sirve los recursos desde cache).
 - **Sin milagros.** Lenguaje de toda la vida: HTML, CSS y JavaScript (ES5), solo con Leaflet para los mapas. No hay build, ni npm, ni frameworks: si se abre en un navegador, funciona.
 - **Seguridad de datos.** Todo queda en el dispositivo; para compartir datos entre el movil y la tablet de la administradora, usa la exportacion CSV / o tendras instalar la app en los dos y registrarlo "a mano" (o un futuro sync).
 
@@ -73,7 +73,7 @@ bombonero/
 │   └── *.js          # logica por vista (pedir, pedidos, rutas, reportes...)
 ├── lib/leaflet/      # unica dependencia: mapas
 ├── manifest.json     # config PWA (nombre, iconos, accesos rapidos, start_url)
-├── sw.js             # Service Worker: caché "bombonas-v18"
+├── sw.js             # Service Worker: caché "bombonas-v19"
 └── icon-*.png / icono.svg   # logo de la bombona
 ```
 

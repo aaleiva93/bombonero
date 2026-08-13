@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var VERSION_APP = "v18";
+  var VERSION_APP = "v19";
   console.info("Bombonas app " + VERSION_APP);
 
   var S = 'stroke="currentColor"';

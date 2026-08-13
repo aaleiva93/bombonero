@@ -1,4 +1,4 @@
-var CACHE = "bombonas-v18";
+var CACHE = "bombonas-v19";
 
 var RECURSOS = [
   "./",
